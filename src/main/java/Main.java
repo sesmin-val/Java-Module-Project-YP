@@ -22,14 +22,15 @@ public class Main {
                     }
                 } else {
                     System.out.println("Скорость может быть только целым числом. Введите скорость автомобиля");
-                    scanner.next(); // Очищаем буфер от некорректного ввода
+                    scanner.next();
                 }
             }
-            scanner.close();
-        
+
+
             Car car = new Car(speed, name);
             carsList.add(car);
         }
+        scanner.close();
         Race race = new Race(carsList);
         System.out.println("Самая быстрая машина: " + race.calculateLeader());
     }
