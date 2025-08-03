@@ -5,24 +5,28 @@ public class Main {
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
         ArrayList<Car> carsList = new ArrayList<>();
-        for (int i = 0; i < 3; i++){
+        for (int i = 0; i < 3; i++) {
             System.out.println("Введите название автомобиля:");
             String name = scanner.next();
             int speed;
+
             while (true) {
-                try {
-                    System.out.println("Введите скорость автомобиля:");
-                    speed = Integer.parseInt(String.valueOf(scanner.nextInt()));
+                System.out.println("Введите скорость автомобиля:");
+
+                if (scanner.hasNextInt()) {
+                    speed = scanner.nextInt();
                     if (speed > 0 && speed < 250) {
                         break;
                     } else {
                         System.out.println("Скорость должна быть больше 0 и меньше 250. Введите скорость автомобиля:");
                     }
-                } catch (NumberFormatException e) {
-                        System.out.println("Скорость может быть только целым числом. Введите скорость автомобиля");
-                    }
+                } else {
+                    System.out.println("Скорость может быть только целым числом. Введите скорость автомобиля");
+                    scanner.next(); // Очищаем буфер от некорректного ввода
                 }
-
+            }
+            scanner.close();
+        
             Car car = new Car(speed, name);
             carsList.add(car);
         }
