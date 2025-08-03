@@ -8,12 +8,21 @@ public class Main {
         for (int i = 0; i < 3; i++){
             System.out.println("Введите название автомобиля:");
             String name = scanner.next();
-            System.out.println("Введите скорость автомобиля:");
-            int speed = scanner.nextInt();
-                while (speed <= 0 || speed > 250) {
-                System.out.println("Введите скорость автомобиля:");
-                speed = scanner.nextInt();
+            int speed;
+            while (true) {
+                try {
+                    System.out.println("Введите скорость автомобиля:");
+                    speed = Integer.parseInt(String.valueOf(scanner.nextInt()));
+                    if (speed > 0 && speed < 250) {
+                        break;
+                    } else {
+                        System.out.println("Скорость должна быть больше 0 и меньше 250. Введите скорость автомобиля:");
+                    }
+                } catch (NumberFormatException e) {
+                        System.out.println("Скорость может быть только целым числом. Введите скорость автомобиля");
+                    }
                 }
+
             Car car = new Car(speed, name);
             carsList.add(car);
         }
